@@ -50,3 +50,29 @@ if (grid) {
   dlg.addEventListener('click', function (ev) { if (ev.target === dlg) close(); });
   dlg.addEventListener('close', function () { frame.innerHTML = ''; });
 })();
+
+// Contact form: send in the background and show the result on the page
+(function () {
+  var form = document.querySelector('form[data-ajax]');
+  if (!form || !window.fetch) return;
+  var status = form.querySelector('.form-status'), btn = form.querySelector('button[type=submit]');
+  function show(msg, ok) { status.hidden = false; status.textContent = msg; status.className = 'form-status ' + (ok ? 'ok' : 'bad'); }
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (form._honey && form._honey.value) return;
+    var data = {};
+    new FormData(form).forEach(function (v, k) { data[k] = v; });
+    btn.disabled = true; btn.textContent = 'Sending…';
+    show('Sending your message… this can take up to a minute.', true);
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 120000);
+    fetch(form.dataset.ajax, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data), signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (String(j.success) === 'true') { form.reset(); show('Message sent! 📬 We’ll reply to your email soon.', true); }
+        else { show('Sorry, that didn’t go through. Please message us on Messenger instead (blue Chat button).', false); }
+      })
+      .catch(function () { show('Sorry, that didn’t go through. Please message us on Messenger instead (blue Chat button).', false); })
+      .then(function () { clearTimeout(timer); btn.disabled = false; btn.textContent = 'Send message'; });
+  });
+})();

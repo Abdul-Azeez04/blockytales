@@ -196,7 +196,7 @@ def about():
 <div class="contact-copy"><p class="eyebrow">Contact</p><h2 class="h2 display">Send us a message</h2>
 <p class="lead" style="margin:0">Collabs, sponsored towns, a rule you want to see, or just hello. It comes straight to the studio inbox, and we reply by email.</p>
 <a class="btn white" href="{MSG}" style="align-self:flex-start">Or chat on Messenger</a></div>
-<form class="form" action="https://formsubmit.co/{MAIL}" method="POST">
+<form class="form" action="https://formsubmit.co/{MAIL}" method="POST" data-ajax="https://formsubmit.co/ajax/{MAIL}">
 <input type="hidden" name="_subject" value="New message from blockytales.vercel.app">
 <input type="hidden" name="_next" value="{SITE}/thanks">
 <input type="hidden" name="_template" value="box">
@@ -206,6 +206,7 @@ def about():
 <label>What's it about?<select name="topic"><option>Collab or sponsorship</option><option>A town rule idea</option><option>Feedback on an episode</option><option>Something else</option></select></label>
 <label>Message<textarea name="message" required rows="5" maxlength="2000"></textarea></label>
 <button class="btn yellow" type="submit">Send message</button>
+<p class="form-status" role="status" aria-live="polite" hidden></p>
 <p class="fine">We only use your email to reply.</p>
 </form></div></section>
 <section><div class="wrap section center"><h2 class="h2 display">Follow for the next town</h2>{socials()}</div></section>
