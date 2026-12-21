@@ -1,0 +1,195 @@
+"""Builds the Blocky Tales Studio static site: python3 build.py"""
+from html import escape as e
+
+YT = 'https://www.youtube.com/@blockytalesstudioofficial'
+CH = YT + '/shorts'
+RING = 'https://youtube.com/shorts/mZk3I_WUCSo'
+FLOOR = 'https://youtube.com/shorts/H3_t9eLvIS8'
+TT = 'https://www.tiktok.com/@blockytalesstudio'
+IG = 'https://www.instagram.com/blockytalesstudio'
+FB = 'https://www.facebook.com/profile.php?id=61597909164616'
+SITE = 'https://blockytales.vercel.app'
+
+EPISODES = [
+    dict(num='9', title='The Lamplighter', rule='You only walk where the streetlights are on.', len='1:33', kind='soon', img='lamplighter.jpg', alt='The Lamplighter on a rooftop at night', href=CH, cta='Coming soon. Follow to catch it →'),
+    dict(num='8', title='Floor Zero', rule='In my building, nobody ever presses floor zero.', len='1:49', kind='new', img='floor-zero.jpg', alt='The Pell Tower lobby and its elevator', href=FLOOR, cta='Watch on YouTube →'),
+    dict(num='7', title='The Third Ring', rule='Never answer the door on the third ring.', len='1:39', kind='new', img='ring-street.jpg', alt='Theo’s street at dusk with the mail van', href=RING, cta='Watch on YouTube →'),
+    dict(num='6', title='Tomorrow’s Footprints', rule='You can see tomorrow’s footprints the night before.', len='1:26', kind='mystery', tile='#FFD23F', href=CH, cta='Watch on YouTube →'),
+    dict(num='5', title='The Girl With No Shadow', rule='Everyone has a shadow. Everyone except Luna.', len='2:32', kind='mystery', tile='#B9A3FF', href=CH, cta='Watch on YouTube →'),
+    dict(num='4', title='The Frozen Minute', rule='Every night at 9:00, the whole town freezes.', len='2:49', kind='mystery', tile='#7FD3FF', href=CH, cta='Watch on YouTube →'),
+    dict(num='3', title='The Last Color', rule='Every broken promise steals a color forever.', len='1:19', kind='feels', tile='#FF9EC7', href=CH, cta='Watch on YouTube →'),
+    dict(num='2', title='The Cloud', rule='When you’re sad, a rain cloud follows you.', len='1:42', kind='feels', tile='#9FE3B8', href=CH, cta='Watch on YouTube →'),
+    dict(num='1', title='The Number', rule='Everyone can see how liked you are.', len='1:51', kind='feels', tile='#FFC27A', href=CH, cta='Watch on YouTube →'),
+]
+TAGS = {'new': ('NEW', '#FFD23F'), 'soon': ('COMING SOON', '#B9A3FF'), 'mystery': ('MYSTERY', '#7FD3FF'), 'feels': ('FEELS', '#FF9EC7')}
+
+def head(title, desc, path):
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{SITE}{path}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:image" content="{SITE}/og-image.jpg">
+<meta property="og:url" content="{SITE}{path}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#160832">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>'''
+
+def nav(cur):
+    def l(href, name):
+        c = ' aria-current="page"' if name == cur else ''
+        return f'<a href="{href}"{c}>{name}</a>'
+    return f'''<header class="site-header"><nav class="wrap nav" aria-label="Main">
+<a class="brand display" href="/"><img src="/logo.png" alt="" width="48" height="48">BLOCKY TALES</a>
+<div class="links">{l('/', 'Home')}{l('/episodes', 'Episodes')}{l('/about', 'About')}
+<a class="btn btn-sm yellow" href="{YT}">Watch on YouTube</a></div>
+</nav></header>'''
+
+def socials():
+    items = [('yt', 'YouTube', '@blockytalesstudioofficial', YT), ('tt', 'TikTok', '@blockytalesstudio', TT), ('ig', 'Instagram', '@blockytalesstudio', IG), ('fb', 'Facebook', 'Blocky Tales Studio', FB)]
+    return '<div class="socials">' + ''.join(f'<a class="social {c}" href="{h}"><b>{n}</b><span>{e(t)}</span></a>' for c, n, t, h in items) + '</div>'
+
+FOOT = '''<footer><div class="wrap foot"><span>© 2026 Blocky Tales Studio. Original animated stories.</span>
+<span>Fan-made content. Not affiliated with or endorsed by Roblox Corporation.</span>
+<span>Business &amp; collabs: <a href="https://ig.me/m/blockytalesstudio">message us on Instagram</a></span></div></footer>
+<script src="/main.js" defer></script>
+</body></html>'''
+
+def card(ep, wide=False):
+    tag, bg = TAGS[ep['kind']]
+    if ep.get('img'):
+        media = f'<div class="card-media"><img src="/{ep["img"]}" alt="{e(ep["alt"])}" width="600" height="800"><span class="tag" style="background:{bg}">{tag}</span></div>'
+    else:
+        media = f'<div class="tile display" style="background:{ep["tile"]}"><span class="num" aria-hidden="true">{ep["num"]}</span>{e(ep["title"])}</div>'
+    meta = f'<div><span class="tag" style="background:{bg}">{tag}</span> <span class="meta">Episode {ep["num"]} · {ep["len"]}</span></div>' if wide else ''
+    return f'''<a class="card{' wide' if wide else ''}" href="{ep['href']}" data-kind="{ep['kind']}">{media}<div class="card-body">{meta}
+<h3 class="card-title display">{e(ep['title'])}</h3><p class="rule"><strong>The rule:</strong> {e(ep['rule'])}</p><span class="cta">{e(ep['cta'])}</span></div></a>'''
+
+def home():
+    latest = [EPISODES[1], EPISODES[2], EPISODES[0]]
+    older = EPISODES[3:]
+    return head('Blocky Tales Studio – Weird-town Roblox stories', 'Every town has one rule. Someone always breaks it. Short weird-town Roblox stories, new every week.', '/') + nav('Home') + f'''
+<main id="main">
+<section class="checker bb"><div class="wrap hero">
+<div class="hero-copy">
+<span class="pill">NEW EPISODE EVERY WEEK</span>
+<h1 class="h1 display">Every town has <span style="color:#FFD23F">one rule.</span> Someone always breaks it.</h1>
+<p class="lead">Weird-town Roblox stories in 90 seconds. Never answer the third ring. Never press floor zero. Never step out of the light. Then watch what happens when someone does.</p>
+<div style="display:flex;flex-wrap:wrap;gap:16px;padding-top:8px">
+<a class="btn yellow" href="{FLOOR}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>Watch the latest</a>
+<a class="btn white" href="{TT}">Follow on TikTok</a></div>
+</div>
+<div class="hero-art"><img class="tilt l" src="/theo.jpg" alt="Theo standing on his porch in The Third Ring" width="600" height="800"><img class="tilt r" src="/lamplighter.jpg" alt="The Lamplighter silhouette on a rooftop" width="600" height="800"></div>
+</div></section>
+
+<section class="section" style="padding-bottom:40px"><div class="wrap">
+<div class="row-head"><div><p class="eyebrow">Latest towns</p><h2 class="h2 display">Pick a town. Learn its rule.</h2></div><a href="/episodes" style="font-weight:700;font-size:17px">See every episode →</a></div>
+<div class="grid">{''.join(card(x) for x in latest)}</div>
+</div></section>
+
+<section style="padding:40px 0 96px"><div class="wrap">
+<h3 class="display" style="font-size:24px;color:#fff;margin-bottom:20px">More towns</h3>
+<div class="minis">{''.join(f'<a class="mini" href="{CH}"><b>{e(x["title"])}</b><span>{e(x["rule"])}</span></a>' for x in older)}</div>
+</div></section>
+
+<section class="checker bt bb"><div class="wrap section split">
+<div><img class="shot" src="/cutaway.jpg" alt="Cross-section showing the Floor Zero tower built underground" width="600" height="800"></div>
+<div class="wide-col"><p class="eyebrow">How every episode works</p><h2 class="h2 display">Three steps. One twist.</h2>
+<div class="steps">
+<div class="step"><span class="badge display">1</span><div><h3>A new town</h3><p>Every episode drops you into a different place: a street, a tower, a market lit by lamps.</p></div></div>
+<div class="step"><span class="badge display">2</span><div><h3>One strange rule</h3><p>Everyone follows it. Nobody asks why. Kids practise it in gym class.</p></div></div>
+<div class="step"><span class="badge display">3</span><div><h3>Someone breaks it</h3><p>A brother, a cousin, a best friend. Then the twist shows what the rule was really hiding.</p></div></div>
+</div></div>
+</div></section>
+
+<section class="section"><div class="wrap"><div class="panel" data-poll>
+<h2 class="display" style="font-size:clamp(28px,3.6vw,44px);color:#fff;text-shadow:4px 4px 0 #000">Would YOU break the rule?</h2>
+<p style="margin:0;font-size:18px;color:#F1E9FF">Pick one. Then tell us why in the comments of the episode.</p>
+<div class="choices">
+<button class="choice" type="button" aria-pressed="false" data-line="You opened the door. Through the peephole you see your own face, crying." data-href="{RING}">Answer the third ring</button>
+<button class="choice" type="button" aria-pressed="false" data-line="The doors close. The voice says your name, very calmly." data-href="{FLOOR}">Press floor zero</button>
+<button class="choice" type="button" aria-pressed="false" data-line="Click. The lamp goes dark behind you. Somewhere, a friend whispers: run left." data-href="{CH}">Step out of the light</button>
+</div>
+<div class="answer" hidden aria-live="polite"><p></p><a class="btn btn-sm yellow" href="{CH}">Watch what happens</a></div>
+</div></div></section>
+
+<section class="bt" style="background:#1d0b45"><div class="wrap section center">
+<img src="/logo.png" alt="" width="120" height="120" style="border-radius:24px;border:4px solid #000;box-shadow:6px 6px 0 #000" loading="lazy">
+<h2 class="h2 display">Follow for the next town</h2>
+<p class="lead" style="margin:0">New episode every week, and every Part 2 lands on these accounts first.</p>
+{socials()}
+</div></section>
+</main>''' + FOOT
+
+def episodes():
+    filters = ''.join(f'<button class="filter" type="button" data-filter="{k}" aria-pressed="{"true" if k == "all" else "false"}">{n}</button>' for k, n in [('all', 'All towns'), ('new', 'New'), ('mystery', 'Mystery'), ('feels', 'Feels')])
+    return head('Episodes – Blocky Tales Studio', 'Every Blocky Tales town and its strange rule, from The Number to The Lamplighter.', '/episodes') + nav('Episodes') + f'''
+<main id="main">
+<section class="checker bb"><div class="wrap" style="padding-top:72px;padding-bottom:64px;display:flex;flex-direction:column;gap:20px">
+<p class="eyebrow" style="margin:0">The town map</p>
+<h1 class="h1 display" style="font-size:clamp(40px,5.5vw,72px)">Every town. Every rule.</h1>
+<p class="lead">Nine towns so far, each one under 3 minutes. Start anywhere: every story stands on its own, and every one ends with a question for you.</p>
+<div class="filters" role="group" aria-label="Filter episodes">{filters}</div>
+</div></section>
+<section style="padding:64px 0 96px"><div class="wrap">
+<p style="margin:0 0 28px;color:#B9A8E8" aria-live="polite">Showing <span data-count>{len(EPISODES)}</span> towns</p>
+<div class="grid" data-episodes>{''.join(card(x, True) for x in EPISODES)}</div>
+</div></section>
+<section class="bt" style="background:#1d0b45"><div class="wrap" style="padding-top:72px;padding-bottom:72px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px">
+<div style="flex:1 1 420px"><h2 class="display" style="font-size:clamp(28px,3.4vw,40px);color:#fff">Got a town rule for us?</h2>
+<p style="margin:10px 0 0;font-size:17px;color:#D2C4FA">Comment your strangest rule on any episode. The best ones become real episodes.</p></div>
+<a class="btn yellow" href="{TT}">Comment on TikTok</a></div></section>
+</main>''' + FOOT
+
+def about():
+    facts = [('9', 'towns so far', '#FFD23F'), ('4', 'platforms, one story', '#B9A3FF'), ('&lt;3 min', 'per episode', '#7FD3FF'), ('Weekly', 'new episodes', '#FF9EC7')]
+    steps = [('Find the rule', 'A normal thing, twisted: doorbells, elevators, streetlights. The rule has to be strange enough to stop your scroll.'),
+             ('Write the town', 'Funny details, a family to care about, a countdown, and a twist that answers the very first line.'),
+             ('Build it in 3D', 'Every street, character and outfit is built and lit by hand, then filmed shot by shot.'),
+             ('Voice, sound, captions', 'Narration, music and sound effects are mixed, and big one-word captions make it easy to follow on a phone.')]
+    return head('About – Blocky Tales Studio', 'Blocky Tales Studio makes short animated stories about towns with one strange rule.', '/about') + nav('About') + f'''
+<main id="main">
+<section class="checker bb"><div class="wrap hero" style="padding-bottom:80px">
+<div class="hero-copy"><p class="eyebrow" style="margin:0">About the studio</p>
+<h1 class="h1 display" style="font-size:clamp(40px,5.2vw,68px)">We build towns with one strange rule.</h1>
+<p class="lead">Blocky Tales Studio makes short animated stories in a blocky, Roblox-inspired style. Each one is a new town, a rule everyone obeys, and the day someone finally breaks it. Funny on the surface, a little creepy underneath, with a twist you'll want to argue about in the comments.</p></div>
+<div style="flex:1 1 320px;display:flex;justify-content:center"><img src="/logo.png" alt="Blocky Tales Studio logo" width="340" height="340" style="border:4px solid #000;border-radius:28px;box-shadow:12px 12px 0 #000;transform:rotate(2deg)"></div>
+</div></section>
+<section style="padding:88px 0 40px"><div class="wrap facts">{''.join(f'<div class="fact" style="background:{c}"><b>{b}</b><span>{l}</span></div>' for b, l, c in facts)}</div></section>
+<section style="padding:56px 0 88px"><div class="wrap">
+<p class="eyebrow">How an episode gets made</p><h2 class="h2 display" style="margin-bottom:36px">From one weird rule to your feed</h2>
+<div class="facts">{''.join(f'<div class="box" style="background:#241052;flex:none;padding:26px 24px;border-width:3px;box-shadow:7px 7px 0 #000;gap:12px"><span class="badge display">{i + 1}</span><h3 style="font-size:21px;color:#fff">{t}</h3><p style="color:#D2C4FA">{d}</p></div>' for i, (t, d) in enumerate(steps))}</div>
+</div></section>
+<section class="checker bt bb"><div class="wrap section boxes">
+<div class="box" style="background:#7B3FE4"><h2 class="display" style="font-size:34px;color:#fff;text-shadow:3px 3px 0 #000">Work with us</h2>
+<p style="color:#F1E9FF">Brand stories, sponsored towns and creator collabs. If your idea fits a world with one strange rule, we'd love to hear it.</p>
+<a class="btn yellow" style="align-self:flex-start;margin-top:8px" href="https://ig.me/m/blockytalesstudio">Message us on Instagram</a></div>
+<div class="box" style="background:#241052"><h2 class="display" style="font-size:34px;color:#fff">The small print</h2>
+<p style="color:#D2C4FA">Every story, character and town is original to Blocky Tales Studio. Our animation is made in a blocky style inspired by Roblox.</p>
+<p style="color:#D2C4FA">Blocky Tales Studio is fan-made and is not affiliated with, sponsored or endorsed by Roblox Corporation.</p></div>
+</div></section>
+<section><div class="wrap section center"><h2 class="h2 display">Follow for the next town</h2>{socials()}</div></section>
+</main>''' + FOOT
+
+NOTFOUND = head('Lost in town – Blocky Tales Studio', 'This street does not exist.', '/404') + nav('') + '''
+<main id="main"><section class="checker" style="min-height:70vh;display:flex;align-items:center"><div class="wrap center">
+<h1 class="h1 display">This street isn't on the map.</h1><p class="lead" style="margin:0">Maybe the lamp went out. Head back before it gets dark.</p>
+<a class="btn yellow" href="/">Back to town</a></div></section></main>''' + FOOT
+
+for name, html in {'index.html': home(), 'episodes.html': episodes(), 'about.html': about(), '404.html': NOTFOUND}.items():
+    open(name, 'w').write(html)
+print('built')
