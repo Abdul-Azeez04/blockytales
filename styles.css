@@ -142,3 +142,18 @@ footer{border-top:3px solid #000;background:#0f0524}
 .sticker{left:-10px;top:-18px;bottom:auto}
 .wide .card-media img{aspect-ratio:1/1;object-position:center 75%}
 @media (max-width:640px){.sticker{left:0;top:-14px}}
+/* v3: YouTube first, chat button, contact form */
+.btn.red,.red{background:#FF3B30;color:#fff}
+.btn.red:hover{background:#ff5a50;color:#fff}
+.chat-fab{position:fixed;right:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:8px;padding:12px 18px 12px 14px;background:#0A84FF;color:#fff;font-weight:800;text-decoration:none;border:3px solid #000;border-radius:999px;box-shadow:5px 5px 0 #000;transition:transform .12s}
+.chat-fab:hover{transform:translate(-2px,-2px);color:#fff}
+.contact{display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start}
+.contact-copy{flex:1 1 340px;display:flex;flex-direction:column;gap:18px}
+.form{flex:1 1 420px;display:flex;flex-direction:column;gap:16px;background:#241052;border:3px solid #000;border-radius:18px;box-shadow:8px 8px 0 #000;padding:28px}
+.form label{display:flex;flex-direction:column;gap:6px;font-weight:700;color:#fff}
+.form input,.form select,.form textarea{font:inherit;font-weight:500;color:#160832;background:#fff;border:3px solid #000;border-radius:12px;padding:12px 14px}
+.form input:focus,.form select:focus,.form textarea:focus{outline:3px solid #FFD23F;outline-offset:2px}
+.form button{align-self:flex-start;cursor:pointer}
+.form .fine{margin:0;font-size:14px;color:#B9A8E8}
+@media (max-width:640px){.chat-fab span{display:none}.chat-fab{padding:14px}.form{padding:20px}}
+@media (prefers-reduced-motion:reduce){.chat-fab{transition:none}}

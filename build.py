@@ -9,9 +9,13 @@ TT = 'https://www.tiktok.com/@blockytalesstudio'
 IG = 'https://www.instagram.com/blockytalesstudio'
 FB = 'https://www.facebook.com/profile.php?id=61597909164616'
 SITE = 'https://blockytales.vercel.app'
+LAMP = 'https://youtube.com/shorts/16hpGzAX8mc'
+MSG = 'https://m.me/61597909164616'
+SUB = YT + '?sub_confirmation=1'
+MAIL = 'azeezadeyinka56@gmail.com'
 
 EPISODES = [
-    dict(num='9', title='The Lamplighter', rule='You only walk where the streetlights are on.', len='1:33', kind='soon', img='lamplighter.jpg', alt='The Lamplighter on a rooftop at night', href=CH, cta='Coming soon. Follow to catch it →'),
+    dict(num='9', title='The Lamplighter', rule='You only walk where the streetlights are on.', len='1:45', kind='new', img='lamplighter.jpg', alt='The Lamplighter on a rooftop at night', yt='16hpGzAX8mc', href=LAMP, cta='Watch now ▶'),
     dict(num='8', title='Floor Zero', rule='In my building, nobody ever presses floor zero.', len='1:49', kind='new', img='floor-zero.jpg', alt='The Pell Tower lobby and its elevator', yt='H3_t9eLvIS8', href=FLOOR, cta='Watch now ▶'),
     dict(num='7', title='The Third Ring', rule='Never answer the door on the third ring.', len='1:39', kind='new', img='ring-street.jpg', alt='Theo’s street at dusk with the mail van', yt='mZk3I_WUCSo', href=RING, cta='Watch now ▶'),
     dict(num='6', title='Tomorrow’s Footprints', rule='You can see tomorrow’s footprints the night before.', len='1:26', kind='mystery', img='footprints.jpg', alt='Kai in his orange hoodie on the street where the footprints appear', yt='oMu0qu9i90E', href='https://youtube.com/shorts/oMu0qu9i90E', cta='Watch now ▶'),
@@ -64,9 +68,10 @@ def socials():
     items = [('yt', 'YouTube', '@blockytalesstudioofficial', YT), ('tt', 'TikTok', '@blockytalesstudio', TT), ('ig', 'Instagram', '@blockytalesstudio', IG), ('fb', 'Facebook', 'Blocky Tales Studio', FB)]
     return '<div class="socials">' + ''.join(f'<a class="social {c}" href="{h}"><b>{n}</b><span>{e(t)}</span></a>' for c, n, t, h in items) + '</div>'
 
-FOOT = '''<footer><div class="wrap foot"><span>© 2026 Blocky Tales Studio. Original animated stories.</span>
+FOOT = f'''<footer><div class="wrap foot"><span>© 2026 Blocky Tales Studio. Original animated stories.</span>
 <span>Fan-made content. Not affiliated with or endorsed by Roblox Corporation.</span>
-<span>Business &amp; collabs: <a href="https://ig.me/m/blockytalesstudio">message us on Instagram</a></span></div></footer>
+<span>Business &amp; collabs: <a href="/about#contact">send us a message</a> or <a href="{MSG}">chat on Messenger</a></span></div></footer>
+<a class="chat-fab" href="{MSG}" aria-label="Chat with us on Messenger"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.4 2 2 6.1 2 11.3c0 2.9 1.4 5.5 3.7 7.2V22l3.4-1.9c.9.3 1.9.4 2.9.4 5.6 0 10-4.1 10-9.3S17.6 2 12 2zm1 12.5-2.6-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7-5.4 5.8z"/></svg><span>Chat</span></a>
 <dialog class="player" aria-label="Episode player"><div class="player-box"><div class="player-head"><b class="display" data-ptitle></b><button type="button" class="player-x" aria-label="Close">✕</button></div>
 <div class="player-frame"></div><a class="player-yt" href="#" data-plink>Open on YouTube to like &amp; subscribe →</a></div></dialog>
 <script src="/main.js" defer></script>
@@ -82,7 +87,7 @@ def card(ep, wide=False):
 <h3 class="card-title display">{e(ep['title'])}</h3><p class="rule"><strong>The rule:</strong> {e(ep['rule'])}</p><span class="cta">{e(ep['cta'])}</span></div></a>'''
 
 def home():
-    latest = [EPISODES[1], EPISODES[2], EPISODES[0]]
+    latest = [EPISODES[0], EPISODES[1], EPISODES[2]]
     older = EPISODES[3:]
     return head('Blocky Tales Studio – Weird-town Roblox stories', 'Every town has one rule. Someone always breaks it. Short weird-town Roblox stories, new every week.', '/') + nav('Home') + f'''
 <main id="main">
@@ -92,8 +97,8 @@ def home():
 <h1 class="h1 display">Every town has <span style="color:#FFD23F">one rule.</span> Someone always breaks it.</h1>
 <p class="lead">Weird-town Roblox stories in 90 seconds. Never answer the third ring. Never press floor zero. Never step out of the light. Then watch what happens when someone does.</p>
 <div style="display:flex;flex-wrap:wrap;gap:16px;padding-top:8px">
-<a class="btn yellow" href="{FLOOR}" data-yt="H3_t9eLvIS8" data-title="Floor Zero"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>Watch the latest</a>
-<a class="btn white" href="{TT}">Follow on TikTok</a></div>
+<a class="btn yellow" href="{LAMP}" data-yt="16hpGzAX8mc" data-title="The Lamplighter"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>Watch the latest</a>
+<a class="btn red" href="{SUB}">Subscribe on YouTube</a></div>
 </div>
 <div class="hero-art"><a class="phone" href="{RING}" data-yt="mZk3I_WUCSo" data-title="The Third Ring" aria-label="Play The Third Ring">
 <video src="/teaser.mp4" poster="/teaser.jpg" autoplay muted loop playsinline preload="metadata" width="432" height="768" aria-hidden="true"></video>
@@ -127,15 +132,15 @@ def home():
 <div class="choices">
 <button class="choice" type="button" aria-pressed="false" data-line="You opened the door. Through the peephole you see your own face, crying." data-href="{RING}">Answer the third ring</button>
 <button class="choice" type="button" aria-pressed="false" data-line="The doors close. The voice says your name, very calmly." data-href="{FLOOR}">Press floor zero</button>
-<button class="choice" type="button" aria-pressed="false" data-line="Click. The lamp goes dark behind you. Somewhere, a friend whispers: run left." data-href="{CH}">Step out of the light</button>
+<button class="choice" type="button" aria-pressed="false" data-line="Click. The lamp goes dark behind you. Somewhere, a friend whispers: run left." data-href="{LAMP}">Step out of the light</button>
 </div>
-<div class="answer" hidden aria-live="polite"><p></p><a class="btn btn-sm yellow" href="{CH}">Watch what happens</a></div>
+<div class="answer" hidden aria-live="polite"><p></p><a class="btn btn-sm yellow" href="{LAMP}">Watch what happens</a></div>
 </div></div></section>
 
 <section class="bt" style="background:#1d0b45"><div class="wrap section center">
 <img src="/logo.png" alt="" width="120" height="120" style="border-radius:24px;border:4px solid #000;box-shadow:6px 6px 0 #000" loading="lazy">
 <h2 class="h2 display">Follow for the next town</h2>
-<p class="lead" style="margin:0">New episode every week, and every Part 2 lands on these accounts first.</p>
+<p class="lead" style="margin:0">New episode every week. YouTube gets every episode first, so subscribe there.</p>
 {socials()}
 </div></section>
 </main>''' + FOOT
@@ -157,7 +162,7 @@ def episodes():
 <section class="bt" style="background:#1d0b45"><div class="wrap" style="padding-top:72px;padding-bottom:72px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px">
 <div style="flex:1 1 420px"><h2 class="display" style="font-size:clamp(28px,3.4vw,40px);color:#fff">Got a town rule for us?</h2>
 <p style="margin:10px 0 0;font-size:17px;color:#D2C4FA">Comment your strangest rule on any episode. The best ones become real episodes.</p></div>
-<a class="btn yellow" href="{TT}">Comment on TikTok</a></div></section>
+<a class="btn yellow" href="{YT}">Comment on YouTube</a></div></section>
 </main>''' + FOOT
 
 def about():
@@ -182,11 +187,27 @@ def about():
 <section class="checker bt bb"><div class="wrap section boxes">
 <div class="box" style="background:#7B3FE4"><h2 class="display" style="font-size:34px;color:#fff;text-shadow:3px 3px 0 #000">Work with us</h2>
 <p style="color:#F1E9FF">Brand stories, sponsored towns and creator collabs. If your idea fits a world with one strange rule, we'd love to hear it.</p>
-<a class="btn yellow" style="align-self:flex-start;margin-top:8px" href="https://ig.me/m/blockytalesstudio">Message us on Instagram</a></div>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px"><a class="btn yellow" href="#contact">Send a message</a><a class="btn white" href="{MSG}">Chat on Messenger</a></div></div>
 <div class="box" style="background:#241052"><h2 class="display" style="font-size:34px;color:#fff">The small print</h2>
 <p style="color:#D2C4FA">Every story, character and town is original to Blocky Tales Studio. Our animation is made in a blocky style inspired by Roblox.</p>
 <p style="color:#D2C4FA">Blocky Tales Studio is fan-made and is not affiliated with, sponsored or endorsed by Roblox Corporation.</p></div>
 </div></section>
+<section id="contact" class="section"><div class="wrap contact">
+<div class="contact-copy"><p class="eyebrow">Contact</p><h2 class="h2 display">Send us a message</h2>
+<p class="lead" style="margin:0">Collabs, sponsored towns, a rule you want to see, or just hello. It comes straight to the studio inbox, and we reply by email.</p>
+<a class="btn white" href="{MSG}" style="align-self:flex-start">Or chat on Messenger</a></div>
+<form class="form" action="https://formsubmit.co/{MAIL}" method="POST">
+<input type="hidden" name="_subject" value="New message from blockytales.vercel.app">
+<input type="hidden" name="_next" value="{SITE}/thanks">
+<input type="hidden" name="_template" value="box">
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+<label>Your name<input name="name" required maxlength="80" autocomplete="name"></label>
+<label>Your email<input type="email" name="email" required maxlength="120" autocomplete="email"></label>
+<label>What's it about?<select name="topic"><option>Collab or sponsorship</option><option>A town rule idea</option><option>Feedback on an episode</option><option>Something else</option></select></label>
+<label>Message<textarea name="message" required rows="5" maxlength="2000"></textarea></label>
+<button class="btn yellow" type="submit">Send message</button>
+<p class="fine">We only use your email to reply.</p>
+</form></div></section>
 <section><div class="wrap section center"><h2 class="h2 display">Follow for the next town</h2>{socials()}</div></section>
 </main>''' + FOOT
 
@@ -195,6 +216,11 @@ NOTFOUND = head('Lost in town – Blocky Tales Studio', 'This street does not ex
 <h1 class="h1 display">This street isn't on the map.</h1><p class="lead" style="margin:0">Maybe the lamp went out. Head back before it gets dark.</p>
 <a class="btn yellow" href="/">Back to town</a></div></section></main>''' + FOOT
 
-for name, html in {'index.html': home(), 'episodes.html': episodes(), 'about.html': about(), '404.html': NOTFOUND}.items():
+THANKS = head('Message sent – Blocky Tales Studio', 'Thanks for your message.', '/thanks') + nav('') + f'''
+<main id="main"><section class="checker" style="min-height:70vh;display:flex;align-items:center"><div class="wrap center">
+<h1 class="h1 display">Message delivered. 📬</h1><p class="lead" style="margin:0">Thanks! The studio will reply by email. While you wait, catch the newest town.</p>
+<div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center"><a class="btn yellow" href="{LAMP}" data-yt="16hpGzAX8mc" data-title="The Lamplighter">Watch The Lamplighter</a><a class="btn red" href="{SUB}">Subscribe on YouTube</a></div></div></section></main>''' + FOOT
+
+for name, html in {'index.html': home(), 'episodes.html': episodes(), 'about.html': about(), '404.html': NOTFOUND, 'thanks.html': THANKS}.items():
     open(name, 'w').write(html)
 print('built')
