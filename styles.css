@@ -116,3 +116,29 @@ footer{border-top:3px solid #000;background:#0f0524}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.card,.social{transition:none}}
 .card[hidden]{display:none}
+/* v2: play buttons, phone teaser, player */
+.card-media img{object-position:center 35%}
+.play{position:absolute;right:14px;bottom:14px;width:54px;height:54px;border-radius:50%;background:#FFD23F;color:#160832;border:3px solid #000;box-shadow:4px 4px 0 #000;display:grid;place-items:center;transition:transform .12s}
+.card:hover .play,.mini:hover .play{transform:scale(1.08)}
+.hero-art{position:relative;display:flex;justify-content:center;grid-template-columns:none}
+.phone{position:relative;display:block;width:min(300px,100%);aspect-ratio:9/16;border:6px solid #000;border-radius:34px;overflow:hidden;background:#000;box-shadow:12px 12px 0 #000;transform:rotate(2deg);z-index:1}
+.phone video{width:100%;height:100%;object-fit:cover;display:block}
+.phone-cta{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);white-space:nowrap;display:flex;align-items:center;gap:8px;background:#FFD23F;color:#160832;font-weight:800;font-size:15px;padding:10px 16px;border:3px solid #000;border-radius:999px;box-shadow:4px 4px 0 #000}
+.phone:hover .phone-cta{background:#fff}
+.sticker{position:absolute;left:-6px;bottom:-26px;width:150px;aspect-ratio:3/4;object-fit:cover;border:4px solid #000;border-radius:14px;box-shadow:6px 6px 0 #000;transform:rotate(-7deg);z-index:2}
+.mini{flex-direction:row;align-items:center;gap:14px;padding:12px}
+.mini img{width:64px;height:84px;object-fit:cover;border:2px solid #000;border-radius:10px;flex:none}
+.mini div{display:flex;flex-direction:column;gap:4px}
+.player{padding:0;border:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100vh;margin:0}
+.player::backdrop{background:rgba(10,3,26,.86)}
+.player-box{width:min(420px,92vw);margin:4vh auto;display:flex;flex-direction:column;gap:12px}
+.player-head{display:flex;justify-content:space-between;align-items:center;color:#fff;font-size:20px}
+.player-x{background:#FFD23F;border:3px solid #000;border-radius:12px;width:44px;height:44px;font-size:18px;font-weight:800;cursor:pointer;box-shadow:3px 3px 0 #000}
+.player-frame{aspect-ratio:9/16;max-height:78vh;border:4px solid #000;border-radius:18px;overflow:hidden;background:#000;box-shadow:8px 8px 0 #000}
+.player-frame iframe{width:100%;height:100%;border:0;display:block}
+.player-yt{color:#FFD23F;font-weight:700;text-align:center}
+@media (max-width:640px){.sticker{width:110px;left:0}.phone{width:250px}}
+@media (prefers-reduced-motion:reduce){.play{transition:none}}
+.sticker{left:-10px;top:-18px;bottom:auto}
+.wide .card-media img{aspect-ratio:1/1;object-position:center 75%}
+@media (max-width:640px){.sticker{left:0;top:-14px}}

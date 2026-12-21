@@ -12,14 +12,14 @@ SITE = 'https://blockytales.vercel.app'
 
 EPISODES = [
     dict(num='9', title='The Lamplighter', rule='You only walk where the streetlights are on.', len='1:33', kind='soon', img='lamplighter.jpg', alt='The Lamplighter on a rooftop at night', href=CH, cta='Coming soon. Follow to catch it →'),
-    dict(num='8', title='Floor Zero', rule='In my building, nobody ever presses floor zero.', len='1:49', kind='new', img='floor-zero.jpg', alt='The Pell Tower lobby and its elevator', href=FLOOR, cta='Watch on YouTube →'),
-    dict(num='7', title='The Third Ring', rule='Never answer the door on the third ring.', len='1:39', kind='new', img='ring-street.jpg', alt='Theo’s street at dusk with the mail van', href=RING, cta='Watch on YouTube →'),
-    dict(num='6', title='Tomorrow’s Footprints', rule='You can see tomorrow’s footprints the night before.', len='1:26', kind='mystery', tile='#FFD23F', href=CH, cta='Watch on YouTube →'),
-    dict(num='5', title='The Girl With No Shadow', rule='Everyone has a shadow. Everyone except Luna.', len='2:32', kind='mystery', tile='#B9A3FF', href=CH, cta='Watch on YouTube →'),
-    dict(num='4', title='The Frozen Minute', rule='Every night at 9:00, the whole town freezes.', len='2:49', kind='mystery', tile='#7FD3FF', href=CH, cta='Watch on YouTube →'),
-    dict(num='3', title='The Last Color', rule='Every broken promise steals a color forever.', len='1:19', kind='feels', tile='#FF9EC7', href=CH, cta='Watch on YouTube →'),
-    dict(num='2', title='The Cloud', rule='When you’re sad, a rain cloud follows you.', len='1:42', kind='feels', tile='#9FE3B8', href=CH, cta='Watch on YouTube →'),
-    dict(num='1', title='The Number', rule='Everyone can see how liked you are.', len='1:51', kind='feels', tile='#FFC27A', href=CH, cta='Watch on YouTube →'),
+    dict(num='8', title='Floor Zero', rule='In my building, nobody ever presses floor zero.', len='1:49', kind='new', img='floor-zero.jpg', alt='The Pell Tower lobby and its elevator', yt='H3_t9eLvIS8', href=FLOOR, cta='Watch now ▶'),
+    dict(num='7', title='The Third Ring', rule='Never answer the door on the third ring.', len='1:39', kind='new', img='ring-street.jpg', alt='Theo’s street at dusk with the mail van', yt='mZk3I_WUCSo', href=RING, cta='Watch now ▶'),
+    dict(num='6', title='Tomorrow’s Footprints', rule='You can see tomorrow’s footprints the night before.', len='1:26', kind='mystery', img='footprints.jpg', alt='Kai in his orange hoodie on the street where the footprints appear', yt='oMu0qu9i90E', href='https://youtube.com/shorts/oMu0qu9i90E', cta='Watch now ▶'),
+    dict(num='5', title='The Girl With No Shadow', rule='Everyone has a shadow. Everyone except Luna.', len='2:32', kind='mystery', img='no-shadow.jpg', alt='Luna with her friend in town, with no shadow', yt='LMwswuGDAUs', href='https://youtube.com/shorts/LMwswuGDAUs', cta='Watch now ▶'),
+    dict(num='4', title='The Frozen Minute', rule='Every night at 9:00, the whole town freezes.', len='2:49', kind='mystery', img='frozen-minute.jpg', alt='The frozen-minute counter over a smiling kid in the square', yt='T1vZsLYr9dM', href='https://youtube.com/shorts/T1vZsLYr9dM', cta='Watch now ▶'),
+    dict(num='3', title='The Last Color', rule='Every broken promise steals a color forever.', len='1:19', kind='feels', img='last-color.jpg', alt='A worried boy in a town that has turned grey', yt='XS05BYvSNzU', href='https://youtube.com/shorts/XS05BYvSNzU', cta='Watch now ▶'),
+    dict(num='2', title='The Cloud', rule='When you’re sad, a rain cloud follows you.', len='1:42', kind='feels', img='cloud.jpg', alt='Kai standing under his own rain cloud', yt='UTIR7zfERzY', href='https://youtube.com/shorts/UTIR7zfERzY', cta='Watch now ▶'),
+    dict(num='1', title='The Number', rule='Everyone can see how liked you are.', len='1:51', kind='feels', img='number.jpg', alt='A crowd with like-counts floating over their heads', yt='kproA3Ba0qo', href='https://youtube.com/shorts/kproA3Ba0qo', cta='Watch now ▶'),
 ]
 TAGS = {'new': ('NEW', '#FFD23F'), 'soon': ('COMING SOON', '#B9A3FF'), 'mystery': ('MYSTERY', '#7FD3FF'), 'feels': ('FEELS', '#FF9EC7')}
 
@@ -45,6 +45,7 @@ def head(title, desc, path):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"Organization","name":"Blocky Tales Studio","url":"{SITE}","logo":"{SITE}/logo.png","sameAs":["{YT}","{TT}","{IG}","{FB}"]}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>'''
@@ -66,17 +67,18 @@ def socials():
 FOOT = '''<footer><div class="wrap foot"><span>© 2026 Blocky Tales Studio. Original animated stories.</span>
 <span>Fan-made content. Not affiliated with or endorsed by Roblox Corporation.</span>
 <span>Business &amp; collabs: <a href="https://ig.me/m/blockytalesstudio">message us on Instagram</a></span></div></footer>
+<dialog class="player" aria-label="Episode player"><div class="player-box"><div class="player-head"><b class="display" data-ptitle></b><button type="button" class="player-x" aria-label="Close">✕</button></div>
+<div class="player-frame"></div><a class="player-yt" href="#" data-plink>Open on YouTube to like &amp; subscribe →</a></div></dialog>
 <script src="/main.js" defer></script>
 </body></html>'''
 
 def card(ep, wide=False):
     tag, bg = TAGS[ep['kind']]
-    if ep.get('img'):
-        media = f'<div class="card-media"><img src="/{ep["img"]}" alt="{e(ep["alt"])}" width="600" height="800"><span class="tag" style="background:{bg}">{tag}</span></div>'
-    else:
-        media = f'<div class="tile display" style="background:{ep["tile"]}"><span class="num" aria-hidden="true">{ep["num"]}</span>{e(ep["title"])}</div>'
+    play = '<span class="play" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l12 7-12 7z"/></svg></span>' if ep.get('yt') else ''
+    media = f'<div class="card-media"><img src="/{ep["img"]}" alt="{e(ep["alt"])}" width="600" height="800" loading="lazy"><span class="tag" style="background:{bg}">{tag}</span>{play}</div>'
     meta = f'<div><span class="tag" style="background:{bg}">{tag}</span> <span class="meta">Episode {ep["num"]} · {ep["len"]}</span></div>' if wide else ''
-    return f'''<a class="card{' wide' if wide else ''}" href="{ep['href']}" data-kind="{ep['kind']}">{media}<div class="card-body">{meta}
+    yt = f' data-yt="{ep["yt"]}" data-title="{e(ep["title"])}"' if ep.get('yt') else ''
+    return f'''<a class="card{' wide' if wide else ''}" href="{ep['href']}" data-kind="{ep['kind']}"{yt}>{media}<div class="card-body">{meta}
 <h3 class="card-title display">{e(ep['title'])}</h3><p class="rule"><strong>The rule:</strong> {e(ep['rule'])}</p><span class="cta">{e(ep['cta'])}</span></div></a>'''
 
 def home():
@@ -90,10 +92,13 @@ def home():
 <h1 class="h1 display">Every town has <span style="color:#FFD23F">one rule.</span> Someone always breaks it.</h1>
 <p class="lead">Weird-town Roblox stories in 90 seconds. Never answer the third ring. Never press floor zero. Never step out of the light. Then watch what happens when someone does.</p>
 <div style="display:flex;flex-wrap:wrap;gap:16px;padding-top:8px">
-<a class="btn yellow" href="{FLOOR}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>Watch the latest</a>
+<a class="btn yellow" href="{FLOOR}" data-yt="H3_t9eLvIS8" data-title="Floor Zero"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>Watch the latest</a>
 <a class="btn white" href="{TT}">Follow on TikTok</a></div>
 </div>
-<div class="hero-art"><img class="tilt l" src="/theo.jpg" alt="Theo standing on his porch in The Third Ring" width="600" height="800"><img class="tilt r" src="/lamplighter.jpg" alt="The Lamplighter silhouette on a rooftop" width="600" height="800"></div>
+<div class="hero-art"><a class="phone" href="{RING}" data-yt="mZk3I_WUCSo" data-title="The Third Ring" aria-label="Play The Third Ring">
+<video src="/teaser.mp4" poster="/teaser.jpg" autoplay muted loop playsinline preload="metadata" width="432" height="768" aria-hidden="true"></video>
+<span class="phone-cta"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l12 7-12 7z"/></svg>Watch The Third Ring</span></a>
+<img class="sticker" src="/theo.jpg" alt="" width="600" height="800"></div>
 </div></section>
 
 <section class="section" style="padding-bottom:40px"><div class="wrap">
@@ -103,7 +108,7 @@ def home():
 
 <section style="padding:40px 0 96px"><div class="wrap">
 <h3 class="display" style="font-size:24px;color:#fff;margin-bottom:20px">More towns</h3>
-<div class="minis">{''.join(f'<a class="mini" href="{CH}"><b>{e(x["title"])}</b><span>{e(x["rule"])}</span></a>' for x in older)}</div>
+<div class="minis">{''.join(f'<a class="mini" href="{x["href"]}" data-yt="{x["yt"]}" data-title="{e(x["title"])}"><img src="/{x["img"]}" alt="" width="600" height="800" loading="lazy"><div><b>{e(x["title"])}</b><span>{e(x["rule"])}</span></div></a>' for x in older)}</div>
 </div></section>
 
 <section class="checker bt bb"><div class="wrap section split">
