@@ -15,8 +15,9 @@ SUB = YT + '?sub_confirmation=1'
 MAIL = 'azeezadeyinka56@gmail.com'
 
 EPISODES = [
-    dict(num='10', title='The Blank Stone', rule='At twelve, you pull a stone that says your job forever.', len='1:50', kind='new', img='blank-stone.jpg', alt='Kids gathered around the stone well in the town square', yt='ahq-6j265C8', href='https://youtube.com/shorts/ahq-6j265C8', cta='Watch now ▶'),
-    dict(num='9', title='The Lamplighter', rule='You only walk where the streetlights are on.', len='1:45', kind='new', img='lamplighter.jpg', alt='The Lamplighter on a rooftop at night', yt='16hpGzAX8mc', href=LAMP, cta='Watch now ▶'),
+    dict(num='11', title='Lost and Found', rule='Anything you lose turns up at the Lost and Found by morning.', len='2:03', kind='new', img='lost-and-found.jpg', alt='A teddy bear waiting on a Lost and Found shelf', yt='4GPpOiQJc_c', href='https://youtube.com/shorts/4GPpOiQJc_c', cta='Watch now ▶'),
+    dict(num='10', title='The Blank Stone', rule='At twelve, you pull a stone that says your job forever.', len='1:50', kind='feels', img='blank-stone.jpg', alt='Kids gathered around the stone well in the town square', yt='ahq-6j265C8', href='https://youtube.com/shorts/ahq-6j265C8', cta='Watch now ▶'),
+    dict(num='9', title='The Lamplighter', rule='You only walk where the streetlights are on.', len='1:45', kind='mystery', img='lamplighter.jpg', alt='The Lamplighter on a rooftop at night', yt='16hpGzAX8mc', href=LAMP, cta='Watch now ▶'),
     dict(num='8', title='Floor Zero', rule='In my building, nobody ever presses floor zero.', len='1:49', kind='mystery', img='floor-zero.jpg', alt='The Pell Tower lobby and its elevator', yt='H3_t9eLvIS8', href=FLOOR, cta='Watch now ▶'),
     dict(num='7', title='The Third Ring', rule='Never answer the door on the third ring.', len='1:39', kind='mystery', img='ring-street.jpg', alt='Theo’s street at dusk with the mail van', yt='mZk3I_WUCSo', href=RING, cta='Watch now ▶'),
     dict(num='6', title='Tomorrow’s Footprints', rule='You can see tomorrow’s footprints the night before.', len='1:26', kind='mystery', img='footprints.jpg', alt='Kai in his orange hoodie on the street where the footprints appear', yt='oMu0qu9i90E', href='https://youtube.com/shorts/oMu0qu9i90E', cta='Watch now ▶'),
@@ -98,7 +99,7 @@ def home():
 <h1 class="h1 display">Every town has <span style="color:#FFD23F">one rule.</span> Someone always breaks it.</h1>
 <p class="lead">Weird-town Roblox stories in 90 seconds. Never answer the third ring. Never press floor zero. Never step out of the light. Then watch what happens when someone does.</p>
 <div style="display:flex;flex-wrap:wrap;gap:16px;padding-top:8px">
-<a class="btn yellow" href="https://youtube.com/shorts/ahq-6j265C8" data-yt="ahq-6j265C8" data-title="The Blank Stone"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>Watch the latest</a>
+<a class="btn yellow" href="https://youtube.com/shorts/4GPpOiQJc_c" data-yt="4GPpOiQJc_c" data-title="Lost and Found"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>Watch the latest</a>
 <a class="btn red" href="{SUB}">Subscribe on YouTube</a></div>
 </div>
 <div class="hero-art"><a class="phone" href="{RING}" data-yt="mZk3I_WUCSo" data-title="The Third Ring" aria-label="Play The Third Ring">
@@ -153,7 +154,7 @@ def episodes():
 <section class="checker bb"><div class="wrap" style="padding-top:72px;padding-bottom:64px;display:flex;flex-direction:column;gap:20px">
 <p class="eyebrow" style="margin:0">The town map</p>
 <h1 class="h1 display" style="font-size:clamp(40px,5.5vw,72px)">Every town. Every rule.</h1>
-<p class="lead">Ten towns so far, each one under 3 minutes. Start anywhere: every story stands on its own, and every one ends with a question for you.</p>
+<p class="lead">Eleven towns so far, each one under 3 minutes. Start anywhere: every story stands on its own, and every one ends with a question for you.</p>
 <div class="filters" role="group" aria-label="Filter episodes">{filters}</div>
 </div></section>
 <section style="padding:64px 0 96px"><div class="wrap">
@@ -167,7 +168,7 @@ def episodes():
 </main>''' + FOOT
 
 def about():
-    facts = [('10', 'towns so far', '#FFD23F'), ('4', 'platforms, one story', '#B9A3FF'), ('&lt;3 min', 'per episode', '#7FD3FF'), ('Weekly', 'new episodes', '#FF9EC7')]
+    facts = [('11', 'towns so far', '#FFD23F'), ('4', 'platforms, one story', '#B9A3FF'), ('&lt;3 min', 'per episode', '#7FD3FF'), ('Weekly', 'new episodes', '#FF9EC7')]
     steps = [('Find the rule', 'A normal thing, twisted: doorbells, elevators, streetlights. The rule has to be strange enough to stop your scroll.'),
              ('Write the town', 'Funny details, a family to care about, a countdown, and a twist that answers the very first line.'),
              ('Build it in 3D', 'Every street, character and outfit is built and lit by hand, then filmed shot by shot.'),
@@ -221,7 +222,7 @@ NOTFOUND = head('Lost in town – Blocky Tales Studio', 'This street does not ex
 THANKS = head('Message sent – Blocky Tales Studio', 'Thanks for your message.', '/thanks') + nav('') + f'''
 <main id="main"><section class="checker" style="min-height:70vh;display:flex;align-items:center"><div class="wrap center">
 <h1 class="h1 display">Message delivered. 📬</h1><p class="lead" style="margin:0">Thanks! The studio will reply by email. While you wait, catch the newest town.</p>
-<div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center"><a class="btn yellow" href="https://youtube.com/shorts/ahq-6j265C8" data-yt="ahq-6j265C8" data-title="The Blank Stone">Watch The Blank Stone</a><a class="btn red" href="{SUB}">Subscribe on YouTube</a></div></div></section></main>''' + FOOT
+<div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center"><a class="btn yellow" href="https://youtube.com/shorts/4GPpOiQJc_c" data-yt="4GPpOiQJc_c" data-title="Lost and Found">Watch Lost and Found</a><a class="btn red" href="{SUB}">Subscribe on YouTube</a></div></div></section></main>''' + FOOT
 
 for name, html in {'index.html': home(), 'episodes.html': episodes(), 'about.html': about(), '404.html': NOTFOUND, 'thanks.html': THANKS}.items():
     open(name, 'w').write(html)
