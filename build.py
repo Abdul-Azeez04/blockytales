@@ -15,9 +15,10 @@ SUB = YT + '?sub_confirmation=1'
 MAIL = 'azeezadeyinka56@gmail.com'
 
 EPISODES = [
-    dict(num='16', title='The Sorry Garden', rule='Every time you say sorry, a flower grows where you stand.', len='1:47', kind='new', img='https://i.ytimg.com/vi/j7ZUDAMTsCk/oardefault.jpg', alt='Kids in a street of front gardens', yt='j7ZUDAMTsCk', href='https://youtube.com/shorts/j7ZUDAMTsCk', cta='Watch now ▶'),
-    dict(num='15', title='The Edge Coin', rule='Everybody flips a lucky coin for every decision.', len='1:45', kind='new', img='https://i.ytimg.com/vi/e2qqwgpNJhk/oardefault.jpg', alt='A kid holding a coin that landed on its edge', yt='e2qqwgpNJhk', href='https://youtube.com/shorts/e2qqwgpNJhk', cta='Watch now ▶'),
-    dict(num='14', title='The Lie Inch', rule='Every lie you tell makes you one inch shorter.', len='1:38', kind='new', img='https://i.ytimg.com/vi/9F_1b0bC13w/oardefault.jpg', alt='Kids being measured at the door', yt='9F_1b0bC13w', href='https://youtube.com/shorts/9F_1b0bC13w', cta='Watch now ▶'),
+    dict(num='17', title='The Secret Bubbles', rule='Every secret floats out of you in a bubble.', len='1:33', kind='new', img='https://i.ytimg.com/vi/fXBfqRPC4KE/oardefault.jpg', alt='A secret bubble floating over the street', yt='fXBfqRPC4KE', href='https://youtube.com/shorts/fXBfqRPC4KE', cta='Watch now ▶'),
+    dict(num='16', title='The Sorry Garden', rule='Every time you say sorry, a flower grows where you stand.', len='1:47', kind='feels', img='https://i.ytimg.com/vi/j7ZUDAMTsCk/oardefault.jpg', alt='Kids in a street of front gardens', yt='j7ZUDAMTsCk', href='https://youtube.com/shorts/j7ZUDAMTsCk', cta='Watch now ▶'),
+    dict(num='15', title='The Edge Coin', rule='Everybody flips a lucky coin for every decision.', len='1:45', kind='mystery', img='https://i.ytimg.com/vi/e2qqwgpNJhk/oardefault.jpg', alt='A kid holding a coin that landed on its edge', yt='e2qqwgpNJhk', href='https://youtube.com/shorts/e2qqwgpNJhk', cta='Watch now ▶'),
+    dict(num='14', title='The Lie Inch', rule='Every lie you tell makes you one inch shorter.', len='1:38', kind='feels', img='https://i.ytimg.com/vi/9F_1b0bC13w/oardefault.jpg', alt='Kids being measured at the door', yt='9F_1b0bC13w', href='https://youtube.com/shorts/9F_1b0bC13w', cta='Watch now ▶'),
     dict(num='13', title='The Echo Hour', rule='Everything you say comes back one hour later, out loud.', len='1:42', kind='mystery', img='echo-hour.jpg', alt='The clock tower in the town square', yt='KhiN-a3ELhE', href='https://youtube.com/shorts/KhiN-a3ELhE', cta='Watch now ▶'),
     dict(num='12', title='The Weather Jar', rule='Every family gets one jar of weather a year.', len='1:53', kind='feels', img='weather-jar.jpg', alt='A boy holding his family’s empty weather jar', yt='aeJ6lCiT5kU', href='https://youtube.com/shorts/aeJ6lCiT5kU', cta='Watch now ▶'),
     dict(num='11', title='Lost and Found', rule='Anything you lose turns up at the Lost and Found by morning.', len='2:03', kind='feels', img='lost-and-found.jpg', alt='A teddy bear waiting on a Lost and Found shelf', yt='4GPpOiQJc_c', href='https://youtube.com/shorts/4GPpOiQJc_c', cta='Watch now ▶'),
@@ -104,7 +105,7 @@ def home():
 <h1 class="h1 display">Every town has <span style="color:#FFD23F">one rule.</span> Someone always breaks it.</h1>
 <p class="lead">Weird-town Roblox stories in 90 seconds. Never answer the third ring. Never press floor zero. Never step out of the light. Then watch what happens when someone does.</p>
 <div style="display:flex;flex-wrap:wrap;gap:16px;padding-top:8px">
-<a class="btn yellow" href="https://youtube.com/shorts/j7ZUDAMTsCk" data-yt="j7ZUDAMTsCk" data-title="The Sorry Garden"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>Watch the latest</a>
+<a class="btn yellow" href="https://youtube.com/shorts/fXBfqRPC4KE" data-yt="fXBfqRPC4KE" data-title="The Secret Bubbles"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>Watch the latest</a>
 <a class="btn red" href="{SUB}">Subscribe on YouTube</a></div>
 </div>
 <div class="hero-art"><a class="phone" href="{RING}" data-yt="mZk3I_WUCSo" data-title="The Third Ring" aria-label="Play The Third Ring">
@@ -159,7 +160,7 @@ def episodes():
 <section class="checker bb"><div class="wrap" style="padding-top:72px;padding-bottom:64px;display:flex;flex-direction:column;gap:20px">
 <p class="eyebrow" style="margin:0">The town map</p>
 <h1 class="h1 display" style="font-size:clamp(40px,5.5vw,72px)">Every town. Every rule.</h1>
-<p class="lead">Sixteen towns so far, each one under 3 minutes. Start anywhere: every story stands on its own, and every one ends with a question for you.</p>
+<p class="lead">Seventeen towns so far, each one under 3 minutes. Start anywhere: every story stands on its own, and every one ends with a question for you.</p>
 <div class="filters" role="group" aria-label="Filter episodes">{filters}</div>
 </div></section>
 <section style="padding:64px 0 96px"><div class="wrap">
@@ -173,7 +174,7 @@ def episodes():
 </main>''' + FOOT
 
 def about():
-    facts = [('16', 'towns so far', '#FFD23F'), ('4', 'platforms, one story', '#B9A3FF'), ('&lt;3 min', 'per episode', '#7FD3FF'), ('Weekly', 'new episodes', '#FF9EC7')]
+    facts = [('17', 'towns so far', '#FFD23F'), ('4', 'platforms, one story', '#B9A3FF'), ('&lt;3 min', 'per episode', '#7FD3FF'), ('Weekly', 'new episodes', '#FF9EC7')]
     steps = [('Find the rule', 'A normal thing, twisted: doorbells, elevators, streetlights. The rule has to be strange enough to stop your scroll.'),
              ('Write the town', 'Funny details, a family to care about, a countdown, and a twist that answers the very first line.'),
              ('Build it in 3D', 'Every street, character and outfit is built and lit by hand, then filmed shot by shot.'),
@@ -227,7 +228,7 @@ NOTFOUND = head('Lost in town – Blocky Tales Studio', 'This street does not ex
 THANKS = head('Message sent – Blocky Tales Studio', 'Thanks for your message.', '/thanks') + nav('') + f'''
 <main id="main"><section class="checker" style="min-height:70vh;display:flex;align-items:center"><div class="wrap center">
 <h1 class="h1 display">Message delivered. 📬</h1><p class="lead" style="margin:0">Thanks! The studio will reply by email. While you wait, catch the newest town.</p>
-<div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center"><a class="btn yellow" href="https://youtube.com/shorts/j7ZUDAMTsCk" data-yt="j7ZUDAMTsCk" data-title="The Sorry Garden">Watch The Sorry Garden</a><a class="btn red" href="{SUB}">Subscribe on YouTube</a></div></div></section></main>''' + FOOT
+<div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center"><a class="btn yellow" href="https://youtube.com/shorts/fXBfqRPC4KE" data-yt="fXBfqRPC4KE" data-title="The Secret Bubbles">Watch The Secret Bubbles</a><a class="btn red" href="{SUB}">Subscribe on YouTube</a></div></div></section></main>''' + FOOT
 
 for name, html in {'index.html': home(), 'episodes.html': episodes(), 'about.html': about(), '404.html': NOTFOUND, 'thanks.html': THANKS}.items():
     open(name, 'w').write(html)
