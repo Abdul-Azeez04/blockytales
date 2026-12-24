@@ -15,7 +15,8 @@ SUB = YT + '?sub_confirmation=1'
 MAIL = 'azeezadeyinka56@gmail.com'
 
 EPISODES = [
-    dict(num='23', title='The Framed Friend (Part 2)', rule='Every clue pointed to Lily… so who REALLY stole the trophy?', len='1:36', kind='new', img='https://i.ytimg.com/vi/zr8iCCTLKCk/oardefault.jpg', alt='The class detective holding a suspicious receipt', yt='zr8iCCTLKCk', href='https://youtube.com/shorts/zr8iCCTLKCk', cta='Watch now ▶'),
+    dict(num='24', title='The Thirteenth Bell', rule='The tower bell rings twelve times every midnight. One night it rang thirteen.', len='1:25', kind='new', img='https://i.ytimg.com/vi/hiFD3gPRG4U/oardefault.jpg', alt='The town clock tower at midnight', yt='hiFD3gPRG4U', href='https://youtube.com/shorts/hiFD3gPRG4U', cta='Watch now ▶'),
+    dict(num='23', title='The Framed Friend (Part 2)', rule='Every clue pointed to Lily… so who REALLY stole the trophy?', len='1:36', kind='mystery', img='https://i.ytimg.com/vi/zr8iCCTLKCk/oardefault.jpg', alt='The class detective holding a suspicious receipt', yt='zr8iCCTLKCk', href='https://youtube.com/shorts/zr8iCCTLKCk', cta='Watch now ▶'),
     dict(num='22', title='The Framed Friend (Part 1)', rule='Someone stole the class trophy, and every clue points to my best friend.', len='1:25', kind='mystery', img='https://i.ytimg.com/vi/N3Wkh_De11A/oardefault.jpg', alt='The class trophy on the classroom shelf', yt='N3Wkh_De11A', href='https://youtube.com/shorts/N3Wkh_De11A', cta='Watch now ▶'),
     dict(num='21', title='The Kindness Number', rule='Everyone has a number that counts every kind thing they did today.', len='1:29', kind='feels', img='https://i.ytimg.com/vi/L5dj6a-Jdrs/oardefault.jpg', alt='A kid with a kindness number floating over his head', yt='L5dj6a-Jdrs', href='https://youtube.com/shorts/L5dj6a-Jdrs', cta='Watch now ▶'),
     dict(num='20', title='The Backwards Fountain', rule='The fountain grants wishes… backwards.', len='1:25', kind='mystery', img='https://i.ytimg.com/vi/JhFunqUo1Dw/oardefault.jpg', alt='The wishing fountain in the town park', yt='JhFunqUo1Dw', href='https://youtube.com/shorts/JhFunqUo1Dw', cta='Watch now ▶'),
@@ -111,7 +112,7 @@ def home():
 <h1 class="h1 display">Every town has <span style="color:#FFD23F">one rule.</span> Someone always breaks it.</h1>
 <p class="lead">Weird-town Roblox stories in 90 seconds. Never answer the third ring. Never press floor zero. Never step out of the light. Then watch what happens when someone does.</p>
 <div style="display:flex;flex-wrap:wrap;gap:16px;padding-top:8px">
-<a class="btn yellow" href="https://youtube.com/shorts/zr8iCCTLKCk" data-yt="zr8iCCTLKCk" data-title="The Framed Friend (Part 2)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>Watch the latest</a>
+<a class="btn yellow" href="https://youtube.com/shorts/hiFD3gPRG4U" data-yt="hiFD3gPRG4U" data-title="The Thirteenth Bell"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>Watch the latest</a>
 <a class="btn red" href="{SUB}">Subscribe on YouTube</a></div>
 </div>
 <div class="hero-art"><a class="phone" href="{RING}" data-yt="mZk3I_WUCSo" data-title="The Third Ring" aria-label="Play The Third Ring">
@@ -166,7 +167,7 @@ def episodes():
 <section class="checker bb"><div class="wrap" style="padding-top:72px;padding-bottom:64px;display:flex;flex-direction:column;gap:20px">
 <p class="eyebrow" style="margin:0">The town map</p>
 <h1 class="h1 display" style="font-size:clamp(40px,5.5vw,72px)">Every town. Every rule.</h1>
-<p class="lead">Twenty-three stories so far, each one under 3 minutes. Start anywhere: every story stands on its own, and every one ends with a question for you.</p>
+<p class="lead">Twenty-four stories so far, each one under 3 minutes. Start anywhere: every story stands on its own, and every one ends with a question for you.</p>
 <div class="filters" role="group" aria-label="Filter episodes">{filters}</div>
 </div></section>
 <section style="padding:64px 0 96px"><div class="wrap">
@@ -180,7 +181,7 @@ def episodes():
 </main>''' + FOOT
 
 def about():
-    facts = [('23', 'stories so far', '#FFD23F'), ('5', 'platforms, one story', '#B9A3FF'), ('&lt;3 min', 'per episode', '#7FD3FF'), ('Daily', 'new episodes', '#FF9EC7')]
+    facts = [('24', 'stories so far', '#FFD23F'), ('5', 'platforms, one story', '#B9A3FF'), ('&lt;3 min', 'per episode', '#7FD3FF'), ('Daily', 'new episodes', '#FF9EC7')]
     steps = [('Find the rule', 'A normal thing, twisted: doorbells, elevators, streetlights. The rule has to be strange enough to stop your scroll.'),
              ('Write the town', 'Funny details, a family to care about, a countdown, and a twist that answers the very first line.'),
              ('Build it in 3D', 'Every street, character and outfit is built and lit by hand, then filmed shot by shot.'),
@@ -234,7 +235,7 @@ NOTFOUND = head('Lost in town – Blocky Tales Studio', 'This street does not ex
 THANKS = head('Message sent – Blocky Tales Studio', 'Thanks for your message.', '/thanks') + nav('') + f'''
 <main id="main"><section class="checker" style="min-height:70vh;display:flex;align-items:center"><div class="wrap center">
 <h1 class="h1 display">Message delivered. 📬</h1><p class="lead" style="margin:0">Thanks! The studio will reply by email. While you wait, catch the newest town.</p>
-<div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center"><a class="btn yellow" href="https://youtube.com/shorts/zr8iCCTLKCk" data-yt="zr8iCCTLKCk" data-title="The Framed Friend (Part 2)">Watch The Framed Friend Part 2</a><a class="btn red" href="{SUB}">Subscribe on YouTube</a></div></div></section></main>''' + FOOT
+<div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center"><a class="btn yellow" href="https://youtube.com/shorts/hiFD3gPRG4U" data-yt="hiFD3gPRG4U" data-title="The Thirteenth Bell">Watch The Thirteenth Bell</a><a class="btn red" href="{SUB}">Subscribe on YouTube</a></div></div></section></main>''' + FOOT
 
 for name, html in {'index.html': home(), 'episodes.html': episodes(), 'about.html': about(), '404.html': NOTFOUND, 'thanks.html': THANKS}.items():
     open(name, 'w').write(html)
