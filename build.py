@@ -103,7 +103,7 @@ def card(ep, wide=False):
 def home():
     latest = [EPISODES[0], EPISODES[1], EPISODES[2]]
     older = EPISODES[3:]
-    return head('Blocky Tales Studio – Weird-town Roblox stories', 'Every town has one rule. Someone always breaks it. Short weird-town Roblox stories, new every week.', '/') + nav('Home') + f'''
+    return head('Blocky Tales Studio – Weird-town Roblox stories', 'Every town has one rule. Someone always breaks it. Short weird-town Roblox stories and multi-part mysteries, new almost every day.', '/') + nav('Home') + f'''
 <main id="main">
 <section class="checker bb"><div class="wrap hero">
 <div class="hero-copy">
@@ -154,14 +154,14 @@ def home():
 <section class="bt" style="background:#1d0b45"><div class="wrap section center">
 <img src="/logo.png" alt="" width="120" height="120" style="border-radius:24px;border:4px solid #000;box-shadow:6px 6px 0 #000" loading="lazy">
 <h2 class="h2 display">Follow for the next town</h2>
-<p class="lead" style="margin:0">New episode every week. YouTube gets every episode first, so subscribe there.</p>
+<p class="lead" style="margin:0">New episodes almost every day. YouTube gets every episode first, so subscribe there.</p>
 {socials()}
 </div></section>
 </main>''' + FOOT
 
 def episodes():
     filters = ''.join(f'<button class="filter" type="button" data-filter="{k}" aria-pressed="{"true" if k == "all" else "false"}">{n}</button>' for k, n in [('all', 'All towns'), ('new', 'New'), ('mystery', 'Mystery'), ('feels', 'Feels')])
-    return head('Episodes – Blocky Tales Studio', 'Every Blocky Tales town and its strange rule, from The Number to The Lamplighter.', '/episodes') + nav('Episodes') + f'''
+    return head('Episodes – Blocky Tales Studio', 'Every Blocky Tales town and its strange rule, from The Number to The Framed Friend.', '/episodes') + nav('Episodes') + f'''
 <main id="main">
 <section class="checker bb"><div class="wrap" style="padding-top:72px;padding-bottom:64px;display:flex;flex-direction:column;gap:20px">
 <p class="eyebrow" style="margin:0">The town map</p>
@@ -180,7 +180,7 @@ def episodes():
 </main>''' + FOOT
 
 def about():
-    facts = [('23', 'stories so far', '#FFD23F'), ('4', 'platforms, one story', '#B9A3FF'), ('&lt;3 min', 'per episode', '#7FD3FF'), ('Weekly', 'new episodes', '#FF9EC7')]
+    facts = [('23', 'stories so far', '#FFD23F'), ('5', 'platforms, one story', '#B9A3FF'), ('&lt;3 min', 'per episode', '#7FD3FF'), ('Daily', 'new episodes', '#FF9EC7')]
     steps = [('Find the rule', 'A normal thing, twisted: doorbells, elevators, streetlights. The rule has to be strange enough to stop your scroll.'),
              ('Write the town', 'Funny details, a family to care about, a countdown, and a twist that answers the very first line.'),
              ('Build it in 3D', 'Every street, character and outfit is built and lit by hand, then filmed shot by shot.'),
