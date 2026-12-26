@@ -15,7 +15,8 @@ SUB = YT + '?sub_confirmation=1'
 MAIL = 'azeezadeyinka56@gmail.com'
 
 EPISODES = [
-    dict(num='30', title='The Rabbit Who Fell Off the Moon', rule='A rabbit on the moon pounds rice cakes every night. Tonight he fell.', len='1:19', kind='new', img='https://i.ytimg.com/vi/BgTg9RG2mJs/oardefault.jpg', alt='A girl looking up at a full moon with an empty rabbit shape on it', yt='BgTg9RG2mJs', href='https://youtube.com/shorts/BgTg9RG2mJs', cta='Watch now ▶'),
+    dict(num='31', standalone=True, title='The Town Where Paintings Came Alive at Midnight', rule='Whatever you paint on your door comes alive at midnight to guard your house.', len='1:39', kind='new', img='https://i.ytimg.com/vi/8_QfnCJw3nc/oardefault.jpg', alt='Lily beside her front door painted with nine little cats at night', yt='8_QfnCJw3nc', href='https://youtube.com/shorts/8_QfnCJw3nc', cta='Watch now ▶'),
+    dict(num='30', title='The Rabbit Who Fell Off the Moon', rule='A rabbit on the moon pounds rice cakes every night. Tonight he fell.', len='1:19', kind='feels', img='https://i.ytimg.com/vi/BgTg9RG2mJs/oardefault.jpg', alt='A girl looking up at a full moon with an empty rabbit shape on it', yt='BgTg9RG2mJs', href='https://youtube.com/shorts/BgTg9RG2mJs', cta='Watch now ▶'),
     dict(num='29', title="In This Town: Don't Let Go", rule='Nobody lets go of their balloon. Let go, and you\'re gone.', len='1:53', kind='mystery', img='https://i.ytimg.com/vi/1rN2kP_djms/oardefault.jpg', alt='A girl in a patterned jacket holding a yellow balloon on a busy town street', yt='1rN2kP_djms', href='https://youtube.com/shorts/1rN2kP_djms', cta='Watch now ▶'),
     dict(num='28', title='The Hundred-Year Umbrella', rule='The things nobody wanted anymore wake up on their own legs.', len='1:23', kind='mystery', img='https://i.ytimg.com/vi/sxjo8dJ059o/oardefault.jpg', alt='A small umbrella walking down the street by itself at night', yt='sxjo8dJ059o', href='https://youtube.com/shorts/sxjo8dJ059o', cta='Watch now ▶'),
     dict(num='27', title='The Midnight Helper', rule='Leave a bowl of cream by the door, and your chores are done by morning.', len='1:41', kind='mystery', img='https://i.ytimg.com/vi/yGU7gtnN-h4/oardefault.jpg', alt='A bowl of cream left by the front door at midnight', yt='yGU7gtnN-h4', href='https://youtube.com/shorts/yGU7gtnN-h4', cta='Watch now ▶'),
@@ -102,7 +103,7 @@ def card(ep, wide=False):
     tag, bg = TAGS[ep['kind']]
     play = '<span class="play" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l12 7-12 7z"/></svg></span>' if ep.get('yt') else ''
     media = f'<div class="card-media"><img src="{ep["img"] if ep["img"].startswith("http") else "/"+ep["img"]}" alt="{e(ep["alt"])}" width="600" height="800" loading="lazy"><span class="tag" style="background:{bg}">{tag}</span>{play}</div>'
-    meta = f'<div><span class="tag" style="background:{bg}">{tag}</span> <span class="meta">Episode {ep["num"]} · {ep["len"]}</span></div>' if wide else ''
+    meta = f'<div><span class="tag" style="background:{bg}">{tag}</span> <span class="meta">{(ep["len"] if ep.get("standalone") else "Episode " + ep["num"] + " · " + ep["len"])}</span></div>' if wide else ''
     yt = f' data-yt="{ep["yt"]}" data-title="{e(ep["title"])}"' if ep.get('yt') else ''
     return f'''<a class="card{' wide' if wide else ''}" href="{ep['href']}" data-kind="{ep['kind']}"{yt}>{media}<div class="card-body">{meta}
 <h3 class="card-title display">{e(ep['title'])}</h3><p class="rule"><strong>The rule:</strong> {e(ep['rule'])}</p><span class="cta">{e(ep['cta'])}</span></div></a>'''
@@ -118,7 +119,7 @@ def home():
 <h1 class="h1 display">Every town has <span style="color:#FFD23F">one rule.</span> Someone always breaks it.</h1>
 <p class="lead">Weird-town Roblox stories in 90 seconds. Never answer the third ring. Never press floor zero. Never step out of the light. Then watch what happens when someone does.</p>
 <div style="display:flex;flex-wrap:wrap;gap:16px;padding-top:8px">
-<a class="btn yellow" href="https://youtube.com/shorts/BgTg9RG2mJs" data-yt="BgTg9RG2mJs" data-title="The Rabbit Who Fell Off the Moon"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>Watch the latest</a>
+<a class="btn yellow" href="https://youtube.com/shorts/8_QfnCJw3nc" data-yt="8_QfnCJw3nc" data-title="The Town Where Paintings Came Alive at Midnight"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>Watch the latest</a>
 <a class="btn red" href="{SUB}">Subscribe on YouTube</a></div>
 </div>
 <div class="hero-art"><a class="phone" href="{RING}" data-yt="mZk3I_WUCSo" data-title="The Third Ring" aria-label="Play The Third Ring">
@@ -173,7 +174,7 @@ def episodes():
 <section class="checker bb"><div class="wrap" style="padding-top:72px;padding-bottom:64px;display:flex;flex-direction:column;gap:20px">
 <p class="eyebrow" style="margin:0">The town map</p>
 <h1 class="h1 display" style="font-size:clamp(40px,5.5vw,72px)">Every town. Every rule.</h1>
-<p class="lead">Thirty stories so far, each one under 3 minutes. Start anywhere: every story stands on its own, and every one ends with a question for you.</p>
+<p class="lead">Thirty-one stories so far, each one under 3 minutes. Start anywhere: every story stands on its own, and every one ends with a question for you.</p>
 <div class="filters" role="group" aria-label="Filter episodes">{filters}</div>
 </div></section>
 <section style="padding:64px 0 96px"><div class="wrap">
@@ -241,7 +242,7 @@ NOTFOUND = head('Lost in town – Blocky Tales Studio', 'This street does not ex
 THANKS = head('Message sent – Blocky Tales Studio', 'Thanks for your message.', '/thanks') + nav('') + f'''
 <main id="main"><section class="checker" style="min-height:70vh;display:flex;align-items:center"><div class="wrap center">
 <h1 class="h1 display">Message delivered. 📬</h1><p class="lead" style="margin:0">Thanks! The studio will reply by email. While you wait, catch the newest town.</p>
-<div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center"><a class="btn yellow" href="https://youtube.com/shorts/BgTg9RG2mJs" data-yt="BgTg9RG2mJs" data-title="The Rabbit Who Fell Off the Moon">Watch The Rabbit Who Fell Off the Moon</a><a class="btn red" href="{SUB}">Subscribe on YouTube</a></div></div></section></main>''' + FOOT
+<div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center"><a class="btn yellow" href="https://youtube.com/shorts/8_QfnCJw3nc" data-yt="8_QfnCJw3nc" data-title="The Town Where Paintings Came Alive at Midnight">Watch The Town Where Paintings Came Alive at Midnight</a><a class="btn red" href="{SUB}">Subscribe on YouTube</a></div></div></section></main>''' + FOOT
 
 for name, html in {'index.html': home(), 'episodes.html': episodes(), 'about.html': about(), '404.html': NOTFOUND, 'thanks.html': THANKS}.items():
     open(name, 'w').write(html)
