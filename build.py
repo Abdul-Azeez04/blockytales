@@ -15,7 +15,8 @@ SUB = YT + '?sub_confirmation=1'
 MAIL = 'azeezadeyinka56@gmail.com'
 
 EPISODES = [
-    dict(num='36', standalone=True, title='The Town Where Snowmen Walked Until Spring', rule='The first snowfall brings every snowman to life. One minute of sun, and they melt.', len='1:32', kind='new', img='https://i.ytimg.com/vi/ujmsyVfYWsY/oardefault.jpg', alt='A tiny snowman walking under a row of umbrellas across a sunny square', yt='ujmsyVfYWsY', href='https://youtube.com/shorts/ujmsyVfYWsY', cta='Watch now ▶'),
+    dict(num='37', standalone=True, title='The Town Where Puddles Were Doors', rule='Every puddle is a door. When a puddle dries up, its door closes for good.', len='1:32', kind='new', img='https://i.ytimg.com/vi/hvVRjLF5CSU/oardefault.jpg', alt='A boy jumping into a glowing puddle in a town square', yt='hvVRjLF5CSU', href='https://youtube.com/shorts/hvVRjLF5CSU', cta='Watch now ▶'),
+    dict(num='36', standalone=True, title='The Town Where Snowmen Walked Until Spring', rule='The first snowfall brings every snowman to life. One minute of sun, and they melt.', len='1:32', kind='feels', img='https://i.ytimg.com/vi/ujmsyVfYWsY/oardefault.jpg', alt='A tiny snowman walking under a row of umbrellas across a sunny square', yt='ujmsyVfYWsY', href='https://youtube.com/shorts/ujmsyVfYWsY', cta='Watch now ▶'),
     dict(num='35', standalone=True, title='The Town Where the Houses Walked at Night', rule='At midnight every house stands up on chicken legs and goes for a walk.', len='1:33', kind='feels', img='https://i.ytimg.com/vi/zWttkQkfcgY/oardefault.jpg', alt='A house on two giant chicken legs walking down a foggy street at night', yt='zWttkQkfcgY', href='https://youtube.com/shorts/zWttkQkfcgY', cta='Watch now ▶'),
     dict(num='34', standalone=True, title='The Town With a Zipper Down Main Street', rule='Every street is two floating halves, zipped shut every night.', len='1:32', kind='mystery', img='https://i.ytimg.com/vi/cWo-IKmP0-4/oardefault.jpg', alt='A giant brass zipper running down the middle of a floating canal street', yt='cWo-IKmP0-4', href='https://youtube.com/shorts/cWo-IKmP0-4', cta='Watch now ▶'),
     dict(num='33', standalone=True, title='The Town Where Rain Fell Up', rule='At noon, every uncovered puddle rains straight up for one minute.', len='1:40', kind='feels', img='https://i.ytimg.com/vi/fyHF_Xf9dks/oardefault.jpg', alt='A boy holding his umbrella upside down over a puddle as the water rises up', yt='fyHF_Xf9dks', href='https://youtube.com/shorts/fyHF_Xf9dks', cta='Watch now ▶'),
@@ -124,7 +125,7 @@ def home():
 <h1 class="h1 display">Every town has <span style="color:#FFD23F">one rule.</span> Someone always breaks it.</h1>
 <p class="lead">Weird-town Roblox stories in 90 seconds. Never answer the third ring. Never press floor zero. Never step out of the light. Then watch what happens when someone does.</p>
 <div style="display:flex;flex-wrap:wrap;gap:16px;padding-top:8px">
-<a class="btn yellow" href="https://youtube.com/shorts/ujmsyVfYWsY" data-yt="ujmsyVfYWsY" data-title="The Town Where Snowmen Walked Until Spring"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>Watch the latest</a>
+<a class="btn yellow" href="https://youtube.com/shorts/hvVRjLF5CSU" data-yt="hvVRjLF5CSU" data-title="The Town Where Puddles Were Doors"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>Watch the latest</a>
 <a class="btn red" href="{SUB}">Subscribe on YouTube</a></div>
 </div>
 <div class="hero-art"><a class="phone" href="{RING}" data-yt="mZk3I_WUCSo" data-title="The Third Ring" aria-label="Play The Third Ring">
@@ -179,7 +180,7 @@ def episodes():
 <section class="checker bb"><div class="wrap" style="padding-top:72px;padding-bottom:64px;display:flex;flex-direction:column;gap:20px">
 <p class="eyebrow" style="margin:0">The town map</p>
 <h1 class="h1 display" style="font-size:clamp(40px,5.5vw,72px)">Every town. Every rule.</h1>
-<p class="lead">Thirty-six stories so far, each one under 3 minutes. Start anywhere: every story stands on its own, and every one ends with a question for you.</p>
+<p class="lead">Thirty-seven stories so far, each one under 3 minutes. Start anywhere: every story stands on its own, and every one ends with a question for you.</p>
 <div class="filters" role="group" aria-label="Filter episodes">{filters}</div>
 </div></section>
 <section style="padding:64px 0 96px"><div class="wrap">
@@ -247,7 +248,7 @@ NOTFOUND = head('Lost in town – Blocky Tales Studio', 'This street does not ex
 THANKS = head('Message sent – Blocky Tales Studio', 'Thanks for your message.', '/thanks') + nav('') + f'''
 <main id="main"><section class="checker" style="min-height:70vh;display:flex;align-items:center"><div class="wrap center">
 <h1 class="h1 display">Message delivered. 📬</h1><p class="lead" style="margin:0">Thanks! The studio will reply by email. While you wait, catch the newest town.</p>
-<div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center"><a class="btn yellow" href="https://youtube.com/shorts/ujmsyVfYWsY" data-yt="ujmsyVfYWsY" data-title="The Town Where Snowmen Walked Until Spring">Watch The Town Where Snowmen Walked Until Spring</a><a class="btn red" href="{SUB}">Subscribe on YouTube</a></div></div></section></main>''' + FOOT
+<div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center"><a class="btn yellow" href="https://youtube.com/shorts/hvVRjLF5CSU" data-yt="hvVRjLF5CSU" data-title="The Town Where Puddles Were Doors">Watch The Town Where Puddles Were Doors</a><a class="btn red" href="{SUB}">Subscribe on YouTube</a></div></div></section></main>''' + FOOT
 
 for name, html in {'index.html': home(), 'episodes.html': episodes(), 'about.html': about(), '404.html': NOTFOUND, 'thanks.html': THANKS}.items():
     open(name, 'w').write(html)
